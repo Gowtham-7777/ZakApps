@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <!-- Top Bar -->
+    <div class="bg-black text-white text-sm">
+        <div class="mx-auto px-4 py-2 flex justify-between">
+            <div class="flex gap-3 items-center">
+                <span>USD</span>
+                <img src="./images/211687_down_arrow_icon.svg" alt="" />
+                <span class="px-2">Stores</span>
+            </div>
+            <span>Login / Register</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-[95%]mx-auto px-4 py-4 grid grid-cols-3 items-center">
+        <img src="https://ik.imagekit.io/Gotham/Food_Store/food-munch-img.png" class="w-20" alt="Logo" />
+
+        <ul class="flex justify-center gap-8 text-lg font-medium">
+            <li class="cursor-pointer hover:text-green-700">Shop</li>
+            <li class="cursor-pointer hover:text-green-700">Our Story</li>
+            <li class="cursor-pointer hover:text-green-700">Recipes</li>
+            <li class="cursor-pointer hover:text-green-700">Contact</li>
+        </ul>
+
+        <div class="flex justify-end gap-4 text-xl">
+            <img src="./images/2561381_search_icon.svg" alt="" />
+            <img src="./images/Layer_2.svg" alt="" />
+            <img src="./images/172551_bag_shopping_icon.svg" alt="" />
+        </div>
+    </header>
+    <!-- Video Hero -->
+    <section class=" bg-center bg-cover text-white text-center"
+        style="background-image: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url('./images/pexels-janetrangdoan-1099680.jpg');">
+        <div class="flex flex-col items-center justify-center gap-8 px-6 py-24">
+            <button class="w-20 h-20 text-3xl ">
+                Products
+            </button>
+
+        </div>
+    </section>
+
+    <!-- HEADER -->
+    <header class="bg-white shadow p-4 sticky top-0">
+        <div class="mx-auto flex justify-between">
+            <h1 class="font-bold cursor-pointer" onclick="location.href='index.html'">
+                Products
+            </h1>
+
+            <div>
+                🛒 Cart <span id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- PRODUCTS TOOLBAR -->
+    <section class="bg-white border-b">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+
+            <!-- Top Row -->
+            <div class="flex items-center justify-between">
+
+                <!-- Left -->
+                <div class="flex items-center gap-4">
+                    <h2 class="text-lg font-semibold">
+                        Products (<span id="productCount">0</span>)
+                    </h2>
+
+                    <button id="filterBtn" class="flex items-center gap-2 border px-4 py-2 text-sm hover:bg-gray-100">
+                        ☰ Filter
+                    </button>
+                </div>
+
+                <!-- Right -->
+                <div class="flex items-center gap-2">
+                    <span class="text-sm text-gray-500">Sort By:</span>
+
+                    <select id="sortBy" class="border px-3 py-2 text-sm focus:outline-none">
+                        <option value="">Alphabetically, A-Z</option>
+                        <option value="rating">Rating</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- FILTER PANEL (HIDDEN BY DEFAULT) -->
+            <div id="filterPanel" class="hidden mt-6 border-t pt-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Categories -->
+                    <div>
+                        <h3 class="font-semibold mb-3">Categories</h3>
+                        <label class="flex items-center gap-2 mb-2">
+                            <input type="checkbox"> Chili oil; Okazu
+                        </label>
+                        <label class="flex items-center gap-2 mb-2">
+                            <input type="checkbox"> Miso Soup
+                        </label>
+                        <label class="flex items-center gap-2 mb-2">
+                            <input type="checkbox"> Instant Matcha
+                        </label>
+                    </div>
+
+                    <!-- Type -->
+                    <div>
+                        <h3 class="font-semibold mb-3">Type</h3>
+                        <label class="flex items-center gap-2 mb-2">
+                            <input type="checkbox"> Single Pack
+                        </label>
+                        <label class="flex items-center gap-2 mb-2">
+                            <input type="checkbox"> Multi Set
+                        </label>
+                    </div>
+
+                    <!-- Rating -->
+                    <div>
+                        <h3 class="font-semibold mb-3">Rating</h3>
+                        <select id="ratingFilter" class="border px-3 py-2 w-full">
+                            <option value="">All</option>
+                            <option value="4">4★ & above</option>
+                            <option value="4.5">4.5★ & above</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PRODUCTS -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"></div>
+    </section>
+    <!-- Footer Main -->
+    <section class="bg-gray-100 py-12">
+        <div class="mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+
+            <div>
+                <h4 class="font-semibold mb-4">LINKS</h4>
+                <ul class="space-y-3 text-sm text-gray-600">
+                    <li>About us</li>
+                    <li>Contact us</li>
+                    <li>Customer Service</li>
+                    <li>FAQs</li>
+                    <li>Sitemap</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold mb-4">INFORMATION</h4>
+                <ul class="space-y-3 text-sm text-gray-600">
+                    <li>Terms of Service</li>
+                    <li>Refund Policy</li>
+                    <li>Press</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold mb-4">PAYMENT METHODS</h4>
+                <p class="text-sm text-gray-600 space-y-1">
+                    💳 Visa<br />
+                    💳 Mastercard<br />
+                    🍎 Apple Pay<br />
+                    💳 Amex
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Bottom -->
+    <footer class="bg-[#0c3322] text-white py-8 text-center">
+        <div class="grid grid-cols-2 px-2">
+            <div class="flex gap-5">
+                <img src="./images/Symbols.svg" alt="" />
+                <img src="./images/Symbols (1).svg" alt="" />
+                <img src="./images/Symbols (2).svg" alt="" />
+                <img src="./images/Symbols (3).svg" alt="" />
+                <img src="" alt="" />
+            </div>
+
+            <div class="flex justify-end">
+                <p class="text-sm opacity-90">
+                    © 2025 FoodMunch
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+</body>
+
+</html>
